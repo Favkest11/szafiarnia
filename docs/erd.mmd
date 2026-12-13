@@ -1,0 +1,42 @@
+erDiagram
+    USERS ||--o{ PRODUCTS : "sprzedaje"
+    CATEGORIES ||--o{ PRODUCTS : "zawiera"
+    PRODUCTS ||--o{ PRODUCT_IMAGES : "ma zdjęcia"
+
+    USERS {
+        int id PK
+        varchar username UK
+        varchar email UK
+        text password_hash "hash bcrypt"
+        enum role "user | admin"
+        varchar city
+        timestamptz created_at
+    }
+
+    CATEGORIES {
+        int id PK
+        varchar name
+        varchar slug UK
+    }
+
+    PRODUCTS {
+        int id PK
+        int seller_id FK
+        int category_id FK
+        varchar title
+        text description
+        varchar brand
+        varchar size
+        enum condition
+        decimal price
+        enum status "active | reserved | sold | removed"
+        vector embedding "384 wymiary (AI)"
+        timestamptz created_at
+    }
+
+    PRODUCT_IMAGES {
+        int id PK
+        int product_id FK
+        text url "Cloudinary"
+        smallint position
+    }
