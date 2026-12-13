@@ -1,0 +1,106 @@
+// Szafiarnia — schemat bazy danych (PostgreSQL + pgvector)
+// Po zmianie tego pliku: npm run db:migrate -- --name <opis_zmiany>
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+/// Rola użytkownika: zwykły użytkownik albo administrator.
+enum Role {
+  user
+  admin
+
+  @@map("user_role")
+}
+
+/// Stan rzeczy (jak na Vinted).
+enum ProductCondition {
+  nowy_z_metka
+  nowy_bez_metki
+  bardzo_dobry
+  dobry
+  zadowalajacy
+
+  @@map("product_condition")
+}
+
+/// Status ogłoszenia.
+enum ProductStatus {
+  active   // widoczne w katalogu
+  reserved // w czyimś koszyku (rezerwacja 15 min)
+  sold     // sprzedane
+  removed  // usunięte (np. przez moderację) — usuwamy „miękko”
+
+  @@map("product_status")
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique @db.VarChar(40)
+  email        String    @unique @db.VarChar(255)
+  /// Tylko hash bcrypt — nigdy hasło w czystej postaci.
+  passwordHash String    @map("password_hash")
+  role         Role      @default(user)
+  city         String?   @db.VarChar(80)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  products Product[]
+
+  @@map("users")
+}
+
+model Category {
+  id   Int    @id @default(autoincrement())
+  name String @db.VarChar(60)
+  slug String @unique @db.VarChar(60)
+
+  products Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id          Int              @id @default(autoincrement())
+  sellerId    Int              @map("seller_id")
+  categoryId  Int              @map("category_id")
+  title       String           @db.VarChar(120)
+  description String
+  brand       String?          @db.VarChar(60)
+  size        String?          @db.VarChar(20)
+  condition   ProductCondition
+  price       Decimal          @db.Decimal(10, 2)
+  status      ProductStatus    @default(active)
+  /// Wektor znaczenia opisu do wyszukiwania AI (384 wymiary — wielojęzyczny model embeddingów).
+  embedding   Unsupported("vector(384)")?
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  seller   User           @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  category Category       @relation(fields: [categoryId], references: [id])
+  images   ProductImage[]
+
+  @@index([categoryId])
+  @@index([status])
+  @@index([price])
+  @@map("products")
+}
+
+model ProductImage {
+  id        Int    @id @default(autoincrement())
+  productId Int    @map("product_id")
+  /// Adres zdjęcia w Cloudinary.
+  url       String
+  /// Kolejność zdjęć w galerii (0 = główne).
+  position  Int    @default(0) @db.SmallInt
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@map("product_images")
+}
