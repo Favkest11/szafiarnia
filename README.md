@@ -15,6 +15,7 @@ Główna innowacja to **wyszukiwanie semantyczne**: opisujesz rzecz własnymi s�
 | Backend | Node.js, Express |
 | Baza danych | PostgreSQL + pgvector |
 | Wyszukiwanie AI | embeddingi tekstu, podobieństwo kosinusowe |
+| Hosting | Vercel (frontend), Render (backend), Neon (PostgreSQL + pgvector), Cloudinary (zdjęcia) |
 
 ## Struktura repozytorium
 
