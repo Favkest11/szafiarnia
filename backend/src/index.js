@@ -20,6 +20,18 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
+app.use('/api/categories', require('./routes/categories'));
+app.use('/api/products', require('./routes/products'));
+
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: 'Nie ma takiego endpointu' });
+});
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ error: 'Błąd serwera' });
+});
+
 const PORT = process.env.PORT || 4000;
 
 app.listen(PORT, () => {
