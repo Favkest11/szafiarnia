@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szafiarnia - test API</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .filters input, .filters select { padding: 4px; }
+  #url { font-family: monospace; background: #eee; padding: 6px; margin-bottom: 10px; }
+  #list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+  .item { border: 1px solid #ccc; padding: 8px; cursor: pointer; }
+  .item img { width: 100%; }
+  #detail { border: 1px solid #000; padding: 10px; margin-bottom: 10px; display: none; }
+  #error { color: red; }
+</style>
+</head>
+<body>
+<h1>Szafiarnia - test API</h1>
+<p id="health">API: ...</p>
+
+<div class="filters">
+  <select id="category"><option value="">Wszystkie kategorie</option></select>
+  <select id="condition">
+    <option value="">Każdy stan</option>
+    <option value="nowy_z_metka">Nowy z metką</option>
+    <option value="nowy_bez_metki">Nowy bez metki</option>
+    <option value="bardzo_dobry">Bardzo dobry</option>
+    <option value="dobry">Dobry</option>
+    <option value="zadowalajacy">Zadowalający</option>
+  </select>
+  <input id="size" placeholder="rozmiar (np. M,L)">
+  <input id="minPrice" type="number" placeholder="cena od">
+  <input id="maxPrice" type="number" placeholder="cena do">
+  <input id="q" placeholder="szukaj">
+  <select id="sort">
+    <option value="newest">Najnowsze</option>
+    <option value="price_asc">Cena rosnąco</option>
+    <option value="price_desc">Cena malejąco</option>
+  </select>
+  <button id="search">Szukaj</button>
+</div>
+
+<div id="url"></div>
+<div id="error"></div>
+<div id="detail"></div>
+<p id="info"></p>
+<div id="list"></div>
+<p>
+  <button id="prev">&lt; Poprzednia</button>
+  <button id="next">Następna &gt;</button>
+</p>
+
+<script>
+const API = 'http://localhost:4000/api';
+let page = 1;
+let totalPages = 1;
+
+function val(id) {
+  return document.getElementById(id).value.trim();
+}
+
+async function get(path) {
+  const res = await fetch(API + path);
+  return { status: res.status, data: await res.json() };
+}
+
+async function loadHealth() {
+  try {
+    const { data } = await get('/health');
+    document.getElementById('health').textContent = 'API: ' + data.status + ', baza: ' + data.database;
+  } catch (e) {
+    document.getElementById('health').textContent = 'API nie działa (uruchom npm run dev w backend)';
+  }
+}
+
+async function loadCategories() {
+  const { data } = await get('/categories');
+  const select = document.getElementById('category');
+  data.forEach((c) => {
+    const opt = document.createElement('option');
+    opt.value = c.slug;
+    opt.textContent = c.name + ' (' + c.productCount + ')';
+    select.appendChild(opt);
+  });
+}
+
+async function loadProducts() {
+  const params = new URLSearchParams();
+  ['category', 'condition', 'size', 'minPrice', 'maxPrice', 'q'].forEach((f) => {
+    if (val(f)) params.set(f, val(f));
+  });
+  params.set('sort', val('sort'));
+  params.set('page', page);
+
+  const path = '/products?' + params;
+  document.getElementById('url').textContent = 'GET /api' + path;
+
+  const { status, data } = await get(path);
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+
+  if (status !== 200) {
+    document.getElementById('error').textContent = status + ': ' + data.error;
+    document.getElementById('info').textContent = '';
+    return;
+  }
+  document.getElementById('error').textContent = '';
+
+  totalPages = data.totalPages;
+  document.getElementById('info').textContent =
+    'Wyników: ' + data.total + ', strona ' + data.page + ' z ' + data.totalPages;
+
+  data.items.forEach((p) => {
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.innerHTML =
+      '<img src="' + p.image + '" alt="">' +
+      '<b>' + p.price + ' zł</b><br>' +
+      p.title + '<br>' +
+      '<small>' + (p.brand || '') + ' ' + (p.size || '') + ' | ' + p.condition + '</small>';
+    div.onclick = () => loadDetail(p.id);
+    list.appendChild(div);
+  });
+}
+
+async function loadDetail(id) {
+  const { status, data } = await get('/products/' + id);
+  const box = document.getElementById('detail');
+  box.style.display = 'block';
+  if (status !== 200) {
+    box.textContent = status + ': ' + data.error;
+    return;
+  }
+  box.innerHTML =
+    '<button onclick="this.parentNode.style.display=\'none\'">Zamknij</button>' +
+    '<h2>' + data.title + ' - ' + data.price + ' zł</h2>' +
+    '<p>' + data.description + '</p>' +
+    '<p>Marka: ' + (data.brand || '-') + ', rozmiar: ' + (data.size || '-') +
+    ', stan: ' + data.condition + ', status: ' + data.status + '</p>' +
+    '<p>Kategoria: ' + data.category.name + '<br>Sprzedający: ' +
+    data.seller.username + ' (' + data.seller.city + ')</p>' +
+    '<p><small>GET /api/products/' + id + '</small></p>';
+  window.scrollTo(0, 0);
+}
+
+document.getElementById('search').onclick = () => {
+  page = 1;
+  loadProducts();
+};
+document.getElementById('prev').onclick = () => {
+  if (page > 1) {
+    page--;
+    loadProducts();
+  }
+};
+document.getElementById('next').onclick = () => {
+  if (page < totalPages) {
+    page++;
+    loadProducts();
+  }
+};
+
+loadHealth();
+loadCategories();
+loadProducts();
+</script>
+</body>
+</html>
