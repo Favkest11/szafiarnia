@@ -26,16 +26,9 @@ Główna innowacja to **wyszukiwanie semantyczne**: opisujesz rzecz własnymi s�
 
 ## Zespół
 
-| Osoba | Obszar |
-| --- | --- |
-| Dmytro Hryb ([@Favkest11](https://github.com/Favkest11)) | backend, baza danych, wyszukiwanie AI |
-| _do uzupełnienia_ | frontend |
 
 ## Sposób pracy
 
-- każde zadanie w osobnej gałęzi (`feature/...`),
-- zmiany trafiają do `main` przez pull request i code review drugiej osoby,
-- zadania prowadzimy na tablicy GitHub Projects.
 
 ## Uruchomienie
 
