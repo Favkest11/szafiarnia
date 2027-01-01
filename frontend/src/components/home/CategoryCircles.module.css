@@ -1,0 +1,79 @@
+.section {
+  margin-top: 50px;
+}
+
+.title {
+  margin: 0 0 18px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.circle {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.item:hover .circle {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.name {
+  font-size: 15px;
+  text-align: center;
+}
+
+.item:hover .name {
+  color: var(--green);
+}
+
+@media (max-width: 900px) {
+  .list {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .title {
+    font-size: 22px;
+  }
+
+  /* Na telefonie koła przewijają się w poziomie, jak w aplikacjach sklepów. */
+  .list {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -24px;
+    padding: 0 24px 4px;
+  }
+
+  .list li {
+    flex: 0 0 96px;
+  }
+
+  .name {
+    font-size: 13px;
+  }
+}
