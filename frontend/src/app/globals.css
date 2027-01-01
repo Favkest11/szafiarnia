@@ -1,0 +1,68 @@
+:root {
+  --green: #2f5d50;
+  --green-dark: #24493f;
+  --green-light: #e6eee9;
+  --accent: #c8623f;
+  --bg: #ffffff;
+  --bg-soft: #f5f2ee;
+  --bg-input: #f1efeb;
+  --text: #1c1c1c;
+  --text-muted: #6e6e6e;
+  --border: #e6e3de;
+
+  --radius-pill: 999px;
+  --radius-card: 20px;
+  --container: 1250px;
+
+  --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
