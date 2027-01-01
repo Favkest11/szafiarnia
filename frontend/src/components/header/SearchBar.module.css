@@ -1,0 +1,115 @@
+.search {
+  flex: 1;
+  max-width: 620px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px 0 8px;
+  background: var(--bg-input);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+.search:focus-within {
+  background: #fff;
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px rgba(47, 93, 80, 0.1);
+}
+
+.searchAi {
+  background: #fff;
+  border-color: #b9cfc6;
+}
+
+.submit {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #5c5c5c;
+}
+
+.submit:hover {
+  color: var(--green);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 15px;
+}
+
+.input::placeholder {
+  color: #8a8a8a;
+}
+
+/* Własny przycisk czyszczenia zamiast domyślnego z przeglądarki. */
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clear {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #e3e0db;
+  color: #555;
+}
+
+.clear:hover {
+  background: #d6d2cc;
+}
+
+.aiToggle {
+  flex-shrink: 0;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--green-light);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.aiToggle:hover {
+  background: #d7e4dd;
+}
+
+.aiToggleActive,
+.aiToggleActive:hover {
+  background: var(--green);
+  color: #fff;
+}
+
+@media (max-width: 720px) {
+  .aiToggle {
+    padding: 0 10px;
+    font-size: 0;
+    gap: 0;
+  }
+
+  .aiToggle svg {
+    width: 14px;
+    height: 14px;
+  }
+}

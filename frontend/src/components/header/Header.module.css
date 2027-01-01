@@ -1,0 +1,170 @@
+.header {
+  background: #fff;
+}
+
+.promo {
+  padding: 10px 16px;
+  background: var(--green);
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+}
+
+.bar {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.logo {
+  flex-shrink: 0;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.logoDot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-left: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.actions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.loginButton,
+.sellButton {
+  height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 700;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.loginButton {
+  min-width: 188px;
+  padding: 0 28px;
+  border: 1px solid #d9d6d1;
+  background: #fff;
+}
+
+.loginButton:hover {
+  border-color: var(--green);
+  background: var(--green-light);
+}
+
+.sellButton {
+  padding: 0 30px;
+  background: var(--green);
+  color: #fff;
+}
+
+.sellButton:hover {
+  background: var(--green-dark);
+}
+
+.nav {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.navList {
+  height: 55px;
+  display: flex;
+  align-items: stretch;
+  gap: 42px;
+  margin: 0 auto;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.navList li {
+  display: flex;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+  font-size: 15px;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.navLink:hover {
+  color: var(--green);
+}
+
+.navLinkHighlight {
+  color: var(--accent);
+}
+
+.navLinkActive {
+  border-bottom-color: var(--green);
+  color: var(--green);
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .bar {
+    gap: 20px;
+  }
+
+  .loginButton {
+    min-width: 0;
+    padding: 0 18px;
+  }
+}
+
+@media (max-width: 720px) {
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+
+  .loginButton,
+  .sellButton {
+    height: 42px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+
+  .loginButton {
+    width: 42px;
+    padding: 0;
+  }
+
+  .loginLabel {
+    display: none;
+  }
+
+  .bar > form {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .navList {
+    gap: 28px;
+  }
+}
