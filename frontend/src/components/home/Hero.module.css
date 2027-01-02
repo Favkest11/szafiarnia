@@ -1,0 +1,162 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 552px;
+  align-items: center;
+  gap: 40px;
+  margin-top: 32px;
+  padding: 32px 33px 32px 58px;
+  background: var(--bg-soft);
+  border-radius: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.17;
+  letter-spacing: -0.5px;
+}
+
+.lead {
+  max-width: 530px;
+  margin: 20px 0 0;
+  color: #666;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.primary,
+.secondary {
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 28px;
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+  font-weight: 700;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.primary {
+  background: var(--green);
+  color: #fff;
+}
+
+.primary:hover {
+  background: var(--green-dark);
+}
+
+.secondary {
+  border: 1px solid var(--green);
+  background: #fff;
+  color: var(--green);
+}
+
+.secondary:hover {
+  background: var(--green-light);
+}
+
+.photos {
+  height: 392px;
+  display: grid;
+  grid-template-columns: 292px 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 17px;
+}
+
+.photo {
+  position: relative;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+}
+
+.photoMain {
+  grid-row: 1 / 3;
+  background-image: linear-gradient(160deg, #d9d0c4 0%, #b8ab99 100%);
+}
+
+.photoBag {
+  background-image: linear-gradient(160deg, #c5d2c9 0%, #9fb3a6 100%);
+}
+
+.photoShoes {
+  background-image: linear-gradient(160deg, #e6d6c6 0%, #d9c6b3 100%);
+}
+
+.priceTag {
+  position: absolute;
+  left: 25px;
+  bottom: 17px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 40px;
+  }
+
+  .photos {
+    height: 320px;
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    margin-top: 20px;
+    padding: 28px 20px;
+    border-radius: 18px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+
+  .primary,
+  .secondary {
+    height: 48px;
+    padding: 0 22px;
+    font-size: 15px;
+  }
+
+  .photos {
+    height: 240px;
+    gap: 10px;
+  }
+
+  .priceTag {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 7px 10px;
+    font-size: 11px;
+    white-space: normal;
+    text-align: center;
+  }
+}
