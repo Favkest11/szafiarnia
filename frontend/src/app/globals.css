@@ -30,6 +30,9 @@ body {
 }
 
 body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   font-family: var(--font);
   color: var(--text);
   background: var(--bg);
@@ -49,6 +52,10 @@ input {
 
 button {
   cursor: pointer;
+}
+
+body > main {
+  flex: 1;
 }
 
 .container {
