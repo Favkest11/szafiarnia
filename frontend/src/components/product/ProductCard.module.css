@@ -1,0 +1,82 @@
+.card {
+  min-width: 0;
+}
+
+.seller {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #6b6b6b;
+  font-size: 13px;
+}
+
+.avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #cdbfad;
+}
+
+.link {
+  display: block;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+  transition: filter 0.2s;
+}
+
+.link:hover .photo {
+  filter: brightness(0.97);
+}
+
+.like {
+  position: absolute;
+  right: 10px;
+  bottom: 14px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  font-size: 12px;
+  transition: color 0.15s;
+}
+
+.like:hover,
+.likeActive {
+  color: var(--accent);
+}
+
+.price {
+  margin: 14px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.title {
+  margin: 8px 0 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link:hover .title {
+  text-decoration: underline;
+}
+
+.meta {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
